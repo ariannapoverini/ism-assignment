@@ -1,0 +1,77 @@
+{
+  "id": "LEGACY_OPERATIONAL_RISK",
+  "label": "Pampered Pets — Pre-Digitalisation Operational Risk",
+  "gate_type": "OR",
+  "children": [
+    {
+      "id": "WIFI_SNIFF",
+      "label": "Wi-Fi Intermingled Traffic Exposure",
+      "gate_type": "AND",
+      "children": [
+        {
+          "id": "STAFF_WIFI_MIX",
+          "label": "Staff Smartphones on Business Wi-Fi Expose Transactions to Sniffing",
+          "gate_type": "LEAF",
+          "value": 3000.00,
+          "probability": 0.80
+        },
+        {
+          "id": "NO_VLAN",
+          "label": "No VLAN Segmentation Between Business and Personal Traffic",
+          "gate_type": "LEAF",
+          "value": 1800.00,
+          "probability": 0.85
+        }
+      ]
+    },
+    {
+      "id": "POS_SPOF",
+      "label": "POS PC Single Point of Failure",
+      "gate_type": "AND",
+      "children": [
+        {
+          "id": "SINGLE_POS_RELIANCE",
+          "label": "Total Reliance on One Machine for VAT and Sales",
+          "gate_type": "LEAF",
+          "value": 6000.00,
+          "probability": 0.90
+        },
+        {
+          "id": "LEGACY_HW_FAILURE",
+          "label": "Legacy Hardware Defect Halts Legal Compliance",
+          "gate_type": "LEAF",
+          "value": 4500.00,
+          "probability": 0.67
+        }
+      ]
+    },
+    {
+      "id": "WAREHOUSE_DATA_LOSS",
+      "label": "Warehouse PC Data Loss",
+      "gate_type": "AND",
+      "children": [
+        {
+          "id": "MANUAL_SPREADSHEETS",
+          "label": "Manual Spreadsheets on Legacy Warehouse Hardware",
+          "gate_type": "LEAF",
+          "value": 2000.00,
+          "probability": 0.70
+        },
+        {
+          "id": "NO_OFFSITE_BACKUP",
+          "label": "No Automated Offsite Backups (3-2-1 Not Implemented)",
+          "gate_type": "LEAF",
+          "value": 1500.00,
+          "probability": 0.80
+        }
+      ]
+    },
+    {
+      "id": "MARKET_ATTRITION",
+      "label": "Market Attrition — 33% Customer Loss to Digital-Ready Competitors",
+      "gate_type": "LEAF",
+      "value": 9000.00,
+      "probability": 0.33
+    }
+  ]
+}

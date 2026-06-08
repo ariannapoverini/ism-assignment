@@ -1,0 +1,77 @@
+{
+  "id": "DIGITAL_SYSTEM_RISK",
+  "label": "Pampered Pets — Post-Digitalisation STRIDE Risk",
+  "gate_type": "OR",
+  "children": [
+    {
+      "id": "SPOOFING_ATO",
+      "label": "Spoofing — Account Takeover for PII Theft",
+      "gate_type": "AND",
+      "children": [
+        {
+          "id": "CRED_STUFFING",
+          "label": "Credential Stuffing / Hijacked Customer Accounts",
+          "gate_type": "LEAF",
+          "value": 6000.00,
+          "probability": 0.67
+        },
+        {
+          "id": "NO_MFA",
+          "label": "MFA Not Enforced on Admin Portals",
+          "gate_type": "LEAF",
+          "value": 2500.00,
+          "probability": 0.60
+        }
+      ]
+    },
+    {
+      "id": "TAMPER_API",
+      "label": "Tampering — API Injection Between Web Portal and ERP",
+      "gate_type": "AND",
+      "children": [
+        {
+          "id": "UNAUTH_API",
+          "label": "Unauthenticated API Gateway Between Portal and ERP",
+          "gate_type": "LEAF",
+          "value": 3000.00,
+          "probability": 0.33
+        },
+        {
+          "id": "WEAK_TRANSIT",
+          "label": "Missing TLS 1.3 Encryption in Transit",
+          "gate_type": "LEAF",
+          "value": 1800.00,
+          "probability": 0.50
+        }
+      ]
+    },
+    {
+      "id": "DOS_OUTAGE",
+      "label": "Denial of Service — Volumetric Storefront Outage",
+      "gate_type": "LEAF",
+      "value": 6000.00,
+      "probability": 0.67
+    },
+    {
+      "id": "INFO_CLOUD_LEAK",
+      "label": "Information Disclosure — Misconfigured Cloud Database",
+      "gate_type": "AND",
+      "children": [
+        {
+          "id": "MISCONFIG_DB",
+          "label": "Misconfigured Cloud Database Exposing Customer PII",
+          "gate_type": "LEAF",
+          "value": 6000.00,
+          "probability": 0.67
+        },
+        {
+          "id": "NO_REST_ENCRYPTION",
+          "label": "Missing AES-256 Encryption at Rest",
+          "gate_type": "LEAF",
+          "value": 3500.00,
+          "probability": 0.55
+        }
+      ]
+    }
+  ]
+}
